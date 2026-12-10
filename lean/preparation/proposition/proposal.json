@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ have $V=\\{1,\\ldots,N\\}$ with $N\\ge 1$.",
+      "id": "finite-directed-graph",
+      "lean_fragment": "∀ (N k : ℕ) (G : Fin N → Fin N → Bool) (θ : Fin k → ℝ),\n      0 < N → Function.Injective θ → (∀ j, 0 < θ j ∧ θ j < Real.pi) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The arc $u\\to v$ permits the entry $A_{vu}$ to be any real number, including zero, and absence of the arc forces $A_{vu}=0$. A diagonal entry is permitted by its self-loop. This defines $\\mathcal A(G)$ and allows the support of $A$ to be contained in $E$. The graph may be disconnected.",
+      "id": "compatible-real-matrix",
+      "lean_fragment": "def MichelSimultaneousAngles.realizes {N k : ℕ} (G : Fin N → Fin N → Bool)\n    (θ : Fin k → ℝ) : Prop :=\n  ∃ A : Matrix (Fin N) (Fin N) ℝ,\n    (∀ src dst, G src dst = false → A dst src = 0) ∧\n    ∀ j : Fin k, ∃ r : ℝ, 0 < r ∧\n      (r : ℂ) * Complex.exp ((θ j : ℂ) * Complex.I) ∈\n        spectrum ℂ (A.map (fun a => (a : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $k$ target angles are distinct angles in radians in the open upper-half-plane range $0<\\theta_j<\\pi$, with $k=0$ allowed.",
+      "id": "admissible-angle-set",
+      "lean_fragment": "0 < N → Function.Injective θ → (∀ j, 0 < θ j ∧ θ j < Real.pi) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each finite directed graph $G$, characterize which finite sets $S=\\{\\theta_1,\\ldots,\\theta_k\\}\\subset(0,\\pi)$ occur together in the spectrum of one real matrix compatible with $G$. The requirement is\n$$\n\\exists A\\in\\mathcal A(G)\\;\\; \\forall j\\in\\{1,\\ldots,k\\}\\;\\;\\exists r_j>0,\\qquad r_j e^{i\\theta_j}\\in\\sigma_{\\mathbb C}(A).\n$$",
+      "id": "one-spectrum",
+      "lean_fragment": "def MichelSimultaneousAngles.realizes {N k : ℕ} (G : Fin N → Fin N → Bool)\n    (θ : Fin k → ℝ) : Prop :=\n  ∃ A : Matrix (Fin N) (Fin N) ℝ,\n    (∀ src dst, G src dst = false → A dst src = 0) ∧\n    ∀ j : Fin k, ∃ r : ℝ, 0 < r ∧\n      (r : ℂ) * Complex.exp ((θ j : ℂ) * Complex.I) ∈\n        spectrum ℂ (A.map (fun a => (a : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula is a disjunction of conjunctions of tests $p(x_1,\\ldots,x_k)=0$ or $p(x_1,\\ldots,x_k)>0$ with integer-coefficient polynomials.",
+      "id": "finite-polynomial-sign-language",
+      "lean_fragment": "def MichelSimultaneousAngles.formulaHolds {k : ℕ} (x : Fin k → ℝ)\n    (formula : List (List (Bool × MvPolynomial (Fin k) ℤ))) : Prop :=\n  ∃ clause ∈ formula, ∀ test ∈ clause,\n    let value := test.2.eval₂ (Int.castRingHom ℝ) x\n    if test.1 then 0 < value else value = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform necessary and sufficient criterion using the graph and the target angles. In the Lean formulation, the answer supplies, for each $G$ and $k$, a finite formula in $x_j=\\cot(\\theta_j)=\\cos(\\theta_j)/\\sin(\\theta_j)$. The formula is a disjunction of conjunctions of tests $p(x_1,\\ldots,x_k)=0$ or $p(x_1,\\ldots,x_k)>0$ with integer-coefficient polynomials. Prove that the formula holds exactly for the simultaneously realizable sets.",
+      "id": "uniform-necessary-and-sufficient-criterion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ classify : (N k : ℕ) → (Fin N → Fin N → Bool) →\n      List (List (Bool × MvPolynomial (Fin k) ℤ)),\n    ∀ (N k : ℕ) (G : Fin N → Fin N → Bool) (θ : Fin k → ℝ),\n      0 < N → Function.Injective θ → (∀ j, 0 < θ j ∧ θ j < Real.pi) →\n      (MichelSimultaneousAngles.realizes G θ ↔\n        MichelSimultaneousAngles.formulaHolds\n          (fun j => Real.cos (θ j) / Real.sin (θ j)) (classify N k G))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3926f25524a2ad72a4da5c04349462894b60449d",
+  "reading": {
+    "en": {
+      "contribution": "Give a finite integer-polynomial sign formula for each graph and number of angles, and prove that evaluation at their cotangents is equivalent to joint realization.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu pose the joint question in §6 paragraph 5 of arXiv:2612.12926v1. The frozen formulation chooses the cotangent sign-formula language.",
+      "motivation": "A directed zero pattern can admit different matrices for different spectral directions. The question asks which finite collections fit into one compatible matrix spectrum.",
+      "statement": "For each finite directed graph $G$, characterize which finite sets $S=\\{\\theta_1,\\ldots,\\theta_k\\}\\subset(0,\\pi)$ occur together in the spectrum of one real matrix compatible with $G$. The requirement is\n$$\n\\exists A\\in\\mathcal A(G)\\;\\; \\forall j\\in\\{1,\\ldots,k\\}\\;\\;\\exists r_j>0,\\qquad r_j e^{i\\theta_j}\\in\\sigma_{\\mathbb C}(A).\n$$\nGive a uniform necessary and sufficient criterion using the graph and the target angles. In the Lean formulation, the answer supplies, for each $G$ and $k$, a finite formula in $x_j=\\cot(\\theta_j)=\\cos(\\theta_j)/\\sin(\\theta_j)$. The formula is a disjunction of conjunctions of tests $p(x_1,\\ldots,x_k)=0$ or $p(x_1,\\ldots,x_k)>0$ with integer-coefficient polynomials. Prove that the formula holds exactly for the simultaneously realizable sets.",
+      "title": "Simultaneous realization of spectral angles in directed graphs"
+    },
+    "zh": {
+      "contribution": "为每个正阶有向图及每个角数给出有限的整系数多项式符号公式，并证明它以各角的余切为输入时成立当且仅当这些角可以同时实现。",
+      "credit": "Jonas Michel、Fearghal O’Donncha 与 Biswajit Basu 在 arXiv:2612.12926v1 第 6 节第 5 段提出联合实现问题。冻结题面选用余切坐标和有限符号公式。",
+      "motivation": "同一有向图的零模式可以用不同实矩阵实现各个谱角。原题询问哪些有限角度集合能在同一个相容矩阵的复谱中出现。",
+      "statement": "对每个有限有向图 $G$，刻画哪些有限集合 $S=\\{\\theta_1,\\ldots,\\theta_k\\}\\subset(0,\\pi)$ 中的角度能在同一个与 $G$ 相容的实矩阵的谱中同时出现。所求条件为\n$$\n\\exists A\\in\\mathcal A(G)\\;\\; \\forall j\\in\\{1,\\ldots,k\\}\\;\\;\\exists r_j>0,\\qquad r_j e^{i\\theta_j}\\in\\sigma_{\\mathbb C}(A).\n$$\n给出一个适用于任意图和目标角度集合的充要判据。Lean 题面要求对每个 $G$ 和 $k$ 给出关于 $x_j=\\cot(\\theta_j)=\\cos(\\theta_j)/\\sin(\\theta_j)$ 的有限公式。公式是若干组条件的析取，每组为 $p(x_1,\\ldots,x_k)=0$ 或 $p(x_1,\\ldots,x_k)>0$ 这些条件的合取，其中 $p$ 为整系数多项式。证明该公式成立当且仅当目标角度可以同时实现。",
+      "title": "有向图约束下谱角的同时实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-172724-C1C3-MichelODonnchaBasuSimultaneousSpectralAngles",
+  "review_scope": {
+    "boundary_cases": "The empty collection is realizable by a zero matrix. A sole vertex may have a loop, but a real one-by-one matrix has no non-real eigenvalues.",
+    "correspondence": {
+      "conclusion": "For each graph and k one finite disjunction of conjunctions of integer-polynomial equalities and strict positivities gives a necessary and sufficient criterion in cotangent coordinates.",
+      "correspondence": "Fin N and Fin k relabel vertices and angle indices. Complex.exp gives the polar eigenvalue, and the Lean definitions express compatibility and the sign tests of the frozen manuscript.",
+      "definitions": "A graph is a Boolean directed arc table on Fin N. The real entry A dst src can be nonzero only if G src dst is true, and the matrix is complexified for spectral membership.",
+      "hypotheses": "The graph order is positive and the k real angles are distinct and strictly between zero and pi. One real matrix serves every angle and each witnessing radius is positive.",
+      "reviewer": "site-review-zMjqwx3pKO6cIbxMu8hnpVuDsFUDt0yLQBscVj9E9RQ",
+      "scope": "The target covers compatible real weights with optional zeros and loops. Extra constraints on moduli, the residual spectrum, or edge weights are separate questions in §6.",
+      "source_statement": "Section 6 paragraph 5 asks which collections of target angles occur in one spectrum. Section 2.1 gives the matrix family and open upper-half-plane angle convention."
+    },
+    "dependencies": "The frozen file imports Mathlib for finite indices, real trigonometry, complex spectra and multivariate integer polynomials. It defines the compatibility and sign-formula semantics explicitly.",
+    "domains": "Positive-order finite directed graphs, real matrices, complex spectra and injectively enumerated finite subsets of the radian interval (0, π).",
+    "nonvacuity": "Every arc table admits a zero matrix, and the two opposite arcs of a two-vertex graph permit a real matrix with eigenvalue i.",
+    "preparer": "site-publication-3926f25524a2ad72a4da5c04349462894b60449d",
+    "reviewer": "site-review-zMjqwx3pKO6cIbxMu8hnpVuDsFUDt0yLQBscVj9E9RQ",
+    "source_sha256": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b",
+    "target_digest": "05f38cb4a60d8a87c2e2b9fe0612ec21b2429f1dbf1fd30a22694332cf15a7ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "§6, paragraph 5, beginning “Another direction is to investigate simultaneous spectral-angle realization.” The authors ask which collections can be realized simultaneously.",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha, and Basu pose the simultaneous realization question in §6. Definition 2.1 defines the pointwise angle set. Proposition 4.1 gives the directed-cycle polynomial, Theorems 4.2 and 4.5 characterize pointwise angles in structured families, and Propositions 5.1–5.3 give pointwise sufficient conditions.",
+    "revision": "3926f25524a2ad72a4da5c04349462894b60449d",
+    "sha256": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b"
+  },
+  "source_digest": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b",
+  "sources": {
+    "README.md": {
+      "sha256": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A target list occurs in the spectrum of one real matrix compatible with the arc table.\nThe entry in row dst and column src corresponds to the arc from src to dst. -/\ndef MichelSimultaneousAngles.realizes {N k : ℕ} (G : Fin N → Fin N → Bool)\n    (θ : Fin k → ℝ) : Prop :=\n  ∃ A : Matrix (Fin N) (Fin N) ℝ,\n    (∀ src dst, G src dst = false → A dst src = 0) ∧\n    ∀ j : Fin k, ∃ r : ℝ, 0 < r ∧\n      (r : ℂ) * Complex.exp ((θ j : ℂ) * Complex.I) ∈\n        spectrum ℂ (A.map (fun a => (a : ℂ)))\n\n/-- Each clause is a conjunction, and the formula is the disjunction of its clauses.\nThe Boolean selects strict positivity when true and equality to zero when false. -/\ndef MichelSimultaneousAngles.formulaHolds {k : ℕ} (x : Fin k → ℝ)\n    (formula : List (List (Bool × MvPolynomial (Fin k) ℤ))) : Prop :=\n  ∃ clause ∈ formula, ∀ test ∈ clause,\n    let value := test.2.eval₂ (Int.castRingHom ℝ) x\n    if test.1 then 0 < value else value = 0\n\n/-- Supply a polynomial sign formula from the graph and the number of target angles. -/\ndef wishpool_target_prop : Prop :=\n  ∃ classify : (N k : ℕ) → (Fin N → Fin N → Bool) →\n      List (List (Bool × MvPolynomial (Fin k) ℤ)),\n    ∀ (N k : ℕ) (G : Fin N → Fin N → Bool) (θ : Fin k → ℝ),\n      0 < N → Function.Injective θ → (∀ j, 0 < θ j ∧ θ j < Real.pi) →\n      (MichelSimultaneousAngles.realizes G θ ↔\n        MichelSimultaneousAngles.formulaHolds\n          (fun j => Real.cos (θ j) / Real.sin (θ j)) (classify N k G))\n",
+    "state": "preparing",
+    "target_digest": "05f38cb4a60d8a87c2e2b9fe0612ec21b2429f1dbf1fd30a22694332cf15a7ea"
+  },
+  "target_id": "proposition"
+}
