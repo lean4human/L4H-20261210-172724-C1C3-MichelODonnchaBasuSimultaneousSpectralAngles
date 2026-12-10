@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The goal includes the one-vertex graph with either choice of loop and uses the positive-order convention N ≥ 1.",
+      "clause": "finite-directed-graph",
+      "conclusion": "The equivalence must hold for each such graph and every admissible angle enumeration once the classifier is chosen.",
+      "definitions": "Mapping i in Fin N to i+1 identifies Lean vertices with the manuscript labels. The table records an arc for each ordered pair.",
+      "dependencies": "Fin supplies the finite vertex type and Bool supplies the two arc states for each ordered pair of vertices.",
+      "hypotheses": "The assumption N at least one appears as 0 < N. Graphs may have loops, opposite arcs or more than one connected component.",
+      "nonvacuity": "The table with all entries false exists for every positive order, so each graph domain has an explicit instance.",
+      "quantifiers": "The universal binders range over each natural N and k, every Boolean arc table of order N and every length-k real angle enumeration.",
+      "scope_and_credit": "The vertex and edge conventions come from §2.1 of the paper. The frozen Lean type represents the same labels starting at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A missing loop forces its diagonal entry to vanish. A present loop permits a nonzero entry or a zero entry.",
+      "clause": "compatible-real-matrix",
+      "conclusion": "The witnessing matrix belongs to the compatible family whose support is contained in the graph edge set.",
+      "definitions": "The arc from src to dst governs A dst src. A false arc forces a zero entry, and a true arc permits any real entry.",
+      "dependencies": "Matrix is indexed by Fin N on both sides over ℝ. Entrywise embedding into ℂ lets the target discuss its complex spectrum.",
+      "hypotheses": "Diagonal entries follow the same rule by taking src equal to dst. The definition permits disconnected graphs.",
+      "nonvacuity": "Every graph has a compatible matrix, namely the zero matrix, including when the graph has no arcs at all.",
+      "quantifiers": "Inside the matrix existence condition, compatibility quantifies over every ordered pair of source and destination vertices.",
+      "scope_and_credit": "The row and column orientation, support inclusion and real edge weights reproduce the matrix family in §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tuple satisfies both angle conditions vacuously. The interval excludes directions along the real axis.",
+      "clause": "admissible-angle-set",
+      "conclusion": "The joint characterization must apply to each valid enumeration of a finite subset of the upper-half-plane angle interval.",
+      "definitions": "The tuple enumerates the distinct elements of a finite set of prescribed radian angles. Its indices label the formula variables.",
+      "dependencies": "Fin k indexes the list of angle coordinates and Real.pi fixes the upper endpoint. The sine is positive on the entire angle interval.",
+      "hypotheses": "The inequalities are strict at zero and π. Function.Injective imposes pairwise distinctness, and k may equal zero.",
+      "nonvacuity": "For k = 1 the angle π/2 is admissible. The open interval contains arbitrarily large finite sets of distinct angles.",
+      "quantifiers": "For every k and every θ from Fin k to ℝ, the hypotheses impose injectivity and the same open interval at each index.",
+      "scope_and_credit": "The paper supplies the angle interval in §2.1 and asks about collections in §6. The Lean target uses finite injective enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the zero matrix witnesses realization. Positive radii and angles strictly between zero and π give eigenvalues in the open upper half-plane.",
+      "clause": "one-spectrum",
+      "conclusion": "The left side requires membership of every prescribed polar spectral value in the spectrum of the same compatible real matrix after complexification.",
+      "definitions": "The complex spectral witness is the real radius cast to ℂ times the complex exponential of the angle times i.",
+      "dependencies": "Complex.exp gives the polar factor, spectrum ℂ is applied to the complexified matrix, and the outer conjunction imposes compatibility even at k = 0.",
+      "hypotheses": "A must satisfy the graph zero pattern and witness each target. Each radius is positive, and the remainder of the spectrum is free within the matrix family.",
+      "nonvacuity": "A real skew-symmetric two-by-two matrix on two opposite arcs realizes π/2. A real one-by-one matrix has only a real eigenvalue.",
+      "quantifiers": "The first witness is one real matrix A. For every prescribed index j the proposition then asks for a possibly different positive radius r.",
+      "scope_and_credit": "The joint quantifier order comes from §6 paragraph 5 and the polar convention comes from §2.1. Further modulus and residual-spectrum restrictions are separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty outer disjunction is false and a listed empty conjunction is true. Polynomials in zero variables are constant.",
+      "clause": "finite-polynomial-sign-language",
+      "conclusion": "This definition evaluates the finite polynomial sign formula that appears on the right side of the target equivalence.",
+      "definitions": "The outer finite list is a disjunction and the inner finite list is a conjunction. Each test evaluates an integer multivariate polynomial.",
+      "dependencies": "MvPolynomial represents finite integer polynomials and eval₂ interprets both their coefficients and variables in ℝ.",
+      "hypotheses": "The variables are indexed by Fin k and the integer coefficients are cast into ℝ. A true Boolean selects strict positivity, and a false Boolean selects equality to zero.",
+      "nonvacuity": "The empty-list cases permit constant formulas. When k is positive the language also admits coordinate-polynomial tests.",
+      "quantifiers": "For each input tuple there exists a clause in the outer list whose every listed test holds.",
+      "scope_and_credit": "The frozen formulation specifies the integer-polynomial language. The authors ask for a characterization of simultaneous collections in §6 paragraph 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula must hold on the empty tuple for every positive-order graph. This follows from the compatibility of the zero matrix and vacuous per-angle membership.",
+      "clause": "uniform-necessary-and-sufficient-criterion",
+      "conclusion": "The proof must establish both implications between common-matrix realization and satisfaction of the produced sign formula.",
+      "definitions": "For index j the real input is cosine of θ j divided by sine of θ j, which is the manuscript cotangent coordinate.",
+      "dependencies": "The target combines realizes, formulaHolds, real sine and cosine, and finite integer polynomials. It asks for a uniform classifier and its correctness.",
+      "hypotheses": "The biconditional is required for positive graph order and an injective angle tuple in the stated open interval, where every sine denominator is positive.",
+      "nonvacuity": "The correctness condition is tested on every admissible tuple. A singleton π/2 can occur on two opposite arcs, while graphs with no arcs cannot realize it.",
+      "quantifiers": "The existential classifier takes N, k and G before the universal angle input. Thus it provides one reusable formula for each graph and angle count.",
+      "scope_and_credit": "The authors pose the joint classification in §6 paragraph 5. The cotangent coordinates and finite sign language are commitments of the frozen formalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "213edec9a90dd8863a84a3324e79ec2713a0cf662d5d0d0c600e57818f4eb013",
+  "repository": "lean4human/L4H-20261210-172724-C1C3-MichelODonnchaBasuSimultaneousSpectralAngles",
+  "reviewer_operation": "site-review-zMjqwx3pKO6cIbxMu8hnpVuDsFUDt0yLQBscVj9E9RQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target agree on the positive-order graph, permitted real support, admissible finite angle sets, and one matrix with a positive radius for each angle. Both implications of the criterion are required, with one finite integer-polynomial sign formula per graph and angle count evaluated in cotangent coordinates. The authors pose joint realization in §6 paragraph 5 of arXiv:2612.12926v1. Section 2.1 gives the pointwise conventions, and §6 names separate questions about additional modulus and residual-spectrum constraints. The frozen formulation supplies the sign language.",
+  "source_digest": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b",
+  "target_id": "proposition"
+}
