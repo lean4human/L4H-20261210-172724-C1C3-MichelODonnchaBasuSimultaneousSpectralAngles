@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-172724-C1C3-MichelODonnchaBasuSimultaneousSpectralAngles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each finite directed graph $G$, characterize which finite sets $S=\\{\\theta_1,\\ldots,\\theta_k\\}\\subset(0,\\pi)$ occur together in the spectrum of one real matrix compatible with $G$. The requirement is\n$$\n\\exists A\\in\\mathcal A(G)\\;\\; \\forall j\\in\\{1,\\ldots,k\\}\\;\\;\\exists r_j>0,\\qquad r_j e^{i\\theta_j}\\in\\sigma_{\\mathbb C}(A).\n$$\nGive a uniform necessary and sufficient criterion using the graph and the target angles. In the Lean formulation, the answer supplies, for each $G$ and $k$, a finite formula in $x_j=\\cot(\\theta_j)=\\cos(\\theta_j)/\\sin(\\theta_j)$. The formula is a disjunction of conjunctions of tests $p(x_1,\\ldots,x_k)=0$ or $p(x_1,\\ldots,x_k)>0$ with integer-coefficient polynomials. Prove that the formula holds exactly for the simultaneously realizable sets.",
+          "title": "Simultaneous realization of spectral angles in directed graphs",
+          "value": "For a prescribed zero pattern, a joint criterion determines which target directions can be placed in a single spectrum."
+        },
+        "zh": {
+          "statement": "对每个有限有向图 $G$，刻画哪些有限集合 $S=\\{\\theta_1,\\ldots,\\theta_k\\}\\subset(0,\\pi)$ 中的角度能在同一个与 $G$ 相容的实矩阵的谱中同时出现。所求条件为\n$$\n\\exists A\\in\\mathcal A(G)\\;\\; \\forall j\\in\\{1,\\ldots,k\\}\\;\\;\\exists r_j>0,\\qquad r_j e^{i\\theta_j}\\in\\sigma_{\\mathbb C}(A).\n$$\n给出一个适用于任意图和目标角度集合的充要判据。Lean 题面要求对每个 $G$ 和 $k$ 给出关于 $x_j=\\cot(\\theta_j)=\\cos(\\theta_j)/\\sin(\\theta_j)$ 的有限公式。公式是若干组条件的析取，每组为 $p(x_1,\\ldots,x_k)=0$ 或 $p(x_1,\\ldots,x_k)>0$ 这些条件的合取，其中 $p$ 为整系数多项式。证明该公式成立当且仅当目标角度可以同时实现。",
+          "title": "有向图约束下谱角的同时实现",
+          "value": "对于给定的零模式，联合判据判定哪些目标方向可以出现在同一个谱中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "§6, paragraph 5, beginning “Another direction is to investigate simultaneous spectral-angle realization.” The authors ask which collections can be realized simultaneously.",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha, and Basu pose the simultaneous realization question in §6. Definition 2.1 defines the pointwise angle set. Proposition 4.1 gives the directed-cycle polynomial, Theorems 4.2 and 4.5 characterize pointwise angles in structured families, and Propositions 5.1–5.3 give pointwise sufficient conditions.",
+        "revision": "3926f25524a2ad72a4da5c04349462894b60449d",
+        "sha256": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b"
+      },
+      "state": "preparing",
+      "target_digest": "05f38cb4a60d8a87c2e2b9fe0612ec21b2429f1dbf1fd30a22694332cf15a7ea"
+    }
+  }
 }
