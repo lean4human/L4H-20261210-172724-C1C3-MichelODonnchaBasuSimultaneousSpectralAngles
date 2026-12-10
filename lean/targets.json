@@ -24,6 +24,30 @@
           "value": "对于给定的零模式，联合判据判定哪些目标方向可以出现在同一个谱中。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty collection is realizable by a zero matrix. A sole vertex may have a loop, but a real one-by-one matrix has no non-real eigenvalues.",
+        "correspondence": {
+          "conclusion": "For each graph and k one finite disjunction of conjunctions of integer-polynomial equalities and strict positivities gives a necessary and sufficient criterion in cotangent coordinates.",
+          "correspondence": "Fin N and Fin k relabel vertices and angle indices. Complex.exp gives the polar eigenvalue, and the Lean definitions express compatibility and the sign tests of the frozen manuscript.",
+          "definitions": "A graph is a Boolean directed arc table on Fin N. The real entry A dst src can be nonzero only if G src dst is true, and the matrix is complexified for spectral membership.",
+          "hypotheses": "The graph order is positive and the k real angles are distinct and strictly between zero and pi. One real matrix serves every angle and each witnessing radius is positive.",
+          "reviewer": "site-review-zMjqwx3pKO6cIbxMu8hnpVuDsFUDt0yLQBscVj9E9RQ",
+          "scope": "The target covers compatible real weights with optional zeros and loops. Extra constraints on moduli, the residual spectrum, or edge weights are separate questions in §6.",
+          "source_statement": "Section 6 paragraph 5 asks which collections of target angles occur in one spectrum. Section 2.1 gives the matrix family and open upper-half-plane angle convention."
+        },
+        "dependencies": "The frozen file imports Mathlib for finite indices, real trigonometry, complex spectra and multivariate integer polynomials. It defines the compatibility and sign-formula semantics explicitly.",
+        "domains": "Positive-order finite directed graphs, real matrices, complex spectra and injectively enumerated finite subsets of the radian interval (0, π).",
+        "evidence": {
+          "audit_sha256": "44f5649229838e8e15fe8cbf6048e4441ccecaa36feab873563600fded86049b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "213edec9a90dd8863a84a3324e79ec2713a0cf662d5d0d0c600e57818f4eb013"
+        },
+        "nonvacuity": "Every arc table admits a zero matrix, and the two opposite arcs of a two-vertex graph permit a real matrix with eigenvalue i.",
+        "preparer": "site-publication-3926f25524a2ad72a4da5c04349462894b60449d",
+        "reviewer": "site-review-zMjqwx3pKO6cIbxMu8hnpVuDsFUDt0yLQBscVj9E9RQ",
+        "source_sha256": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b",
+        "target_digest": "05f38cb4a60d8a87c2e2b9fe0612ec21b2429f1dbf1fd30a22694332cf15a7ea"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "3926f25524a2ad72a4da5c04349462894b60449d",
         "sha256": "2b24c6ef35ae58825df0bd855ce00b9c773134cae12dbfa628a4adce2940d87b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05f38cb4a60d8a87c2e2b9fe0612ec21b2429f1dbf1fd30a22694332cf15a7ea"
     }
   }
